@@ -111,6 +111,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 </style>
 </head>
 <body>
+<!-- PASSWORD GATE -->
+<div id="pw-gate" style="position:fixed;inset:0;background:#0D2D4E;display:flex;align-items:center;justify-content:center;z-index:99999;flex-direction:column;gap:16px">
+  <div style="color:#fff;font-size:20px;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Tango Analytics</div>
+  <div style="color:#7AAED0;font-size:13px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin-bottom:8px">Asset Dashboard — Internal Access Only</div>
+  <input id="pw-input" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkPW()" style="width:260px;height:40px;border-radius:8px;border:none;padding:0 14px;font-size:14px;outline:none">
+  <button onclick="checkPW()" style="width:260px;height:40px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit">Access Dashboard</button>
+  <div id="pw-err" style="color:#E24B4A;font-size:12px;display:none">Incorrect password. Try again.</div>
+</div>
+<script>
+function checkPW(){
+  if(document.getElementById('pw-input').value==='TangoEnable26'){
+    document.getElementById('pw-gate').style.display='none';
+    sessionStorage.setItem('tango-auth','1');
+  } else {
+    document.getElementById('pw-err').style.display='block';
+    document.getElementById('pw-input').value='';
+    document.getElementById('pw-input').focus();
+  }
+}
+if(sessionStorage.getItem('tango-auth')==='1'){document.addEventListener('DOMContentLoaded',function(){document.getElementById('pw-gate').style.display='none';});}
+</script>
 
 <div class="hdr">
   <div>
